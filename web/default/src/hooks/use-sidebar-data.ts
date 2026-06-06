@@ -1,0 +1,193 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+import {
+  Activity,
+  Bot,
+  Box,
+  Code,
+  CreditCard,
+  FileText,
+  FlaskConical,
+  Key,
+  LayoutDashboard,
+  ListTodo,
+  MessageSquare,
+  Monitor,
+  Radio,
+  Settings,
+  Ticket,
+  User,
+  Users,
+  Wallet,
+  Globe,
+} from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { type SidebarData } from '@/components/layout/types'
+
+export function useSidebarData(): SidebarData {
+  const { t } = useTranslation()
+
+  return {
+    navGroups: [
+      {
+        id: 'chat',
+        title: t('Chat'),
+        items: [
+          {
+            title: t('Playground'),
+            url: '/playground',
+            icon: FlaskConical,
+          },
+          {
+            title: t('Chat'),
+            icon: MessageSquare,
+            type: 'chat-presets',
+          },
+        ],
+      },
+      {
+        id: 'general',
+        title: t('General'),
+        items: [
+          {
+            title: t('Overview'),
+            url: '/dashboard/overview',
+            icon: Activity,
+          },
+          {
+            title: t('AI API'),
+            icon: Bot,
+            items: [
+              {
+                title: t('Dashboard'),
+                url: '/dashboard/models',
+                icon: LayoutDashboard,
+              },
+              {
+                title: t('API Keys'),
+                url: '/keys',
+                icon: Key,
+              },
+              {
+                title: t('Usage Logs'),
+                url: '/usage-logs/common',
+                icon: FileText,
+              },
+              {
+                title: t('Task Logs'),
+                url: '/usage-logs/task',
+                icon: ListTodo,
+              },
+            ],
+          },
+          {
+            title: t('Sites'),
+            icon: Monitor,
+            items: [
+              {
+                title: t('Overview'),
+                url: '/sites',
+                icon: Activity,
+              },
+              {
+                title: t('Static Service'),
+                url: '/sites/static',
+                icon: Monitor,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'personal',
+        title: t('Personal'),
+        items: [
+          {
+            title: t('Wallet'),
+            url: '/wallet',
+            icon: Wallet,
+          },
+          {
+            title: t('Profile'),
+            url: '/profile',
+            icon: User,
+          },
+          {
+            title: t('Apply Developer'),
+            url: '/developer/apply',
+            icon: Code,
+          },
+        ],
+      },
+      {
+        id: 'admin',
+        title: t('Admin'),
+        items: [
+          {
+            title: t('Channels'),
+            url: '/channels',
+            icon: Radio,
+          },
+          {
+            title: t('Models'),
+            url: '/models/metadata',
+            icon: Box,
+          },
+          {
+            title: t('Users'),
+            url: '/users',
+            icon: Users,
+          },
+          {
+            title: t('Redemption Codes'),
+            url: '/redemption-codes',
+            icon: Ticket,
+          },
+          {
+            title: t('Subscription Management'),
+            url: '/subscriptions',
+            icon: CreditCard,
+          },
+          {
+            title: t('System Settings'),
+            url: '/system-settings/site',
+            activeUrls: ['/system-settings'],
+            icon: Settings,
+          },
+          {
+            title: t('My Development'),
+            icon: Code,
+            items: [
+              {
+                title: t('Application Management'),
+                url: '/developer/applications',
+                icon: Ticket,
+              },
+              {
+                title: t('All Services'),
+                url: '/sites/admin-services',
+                icon: Globe,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }
+}

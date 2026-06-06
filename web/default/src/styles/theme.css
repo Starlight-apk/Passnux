@@ -1,0 +1,138 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+@theme inline {
+  --font-sans: 'Public Sans', sans-serif;
+  /* Editorial serif token — the body face used by the `serif` font axis
+   * and by presets that opt in (currently Anthropic). Lora carries only
+   * Latin glyphs, so the stack walks through CJK serifs (Noto / Source Han
+   * / Songti / SimSun) before the generic `serif` fallback. Without these
+   * explicit CJK fonts the browser's generic-serif pick on Windows is
+   * non-deterministic at small sizes and often appears sans-like. */
+  --font-serif:
+    'Lora Variable', 'Lora', 'Source Serif Pro', 'Source Serif 4',
+    'Noto Serif SC', 'Noto Serif TC', 'Noto Serif JP', 'Noto Serif KR',
+    'Source Han Serif SC', 'Source Han Serif TC', 'Source Han Serif',
+    'Songti SC', 'STSong', 'STSongti-SC-Regular', 'PingFang SC', 'SimSun',
+    'NSimSun', '宋体', 'FangSong', '仿宋', 'KaiTi', '楷体', Georgia,
+    'Times New Roman', Cambria, 'Liberation Serif', serif;
+  --font-inter:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-manrope:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-neutral: var(--neutral);
+  --color-neutral-foreground: var(--neutral-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.75rem;
+  --app-header-height: 3rem;
+  --app-rev: '2k6e8r7p';
+  --font-body: var(--font-sans);
+  --background: oklch(0.97 0.005 70);
+  --foreground: oklch(0.15 0.01 70);
+  --card: oklch(0.99 0.002 70);
+  --card-foreground: oklch(0.15 0.01 70);
+  --popover: oklch(0.99 0.002 70);
+  --popover-foreground: oklch(0.15 0.01 70);
+  --primary: oklch(0.55 0.15 75);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.92 0.005 70);
+  --secondary-foreground: oklch(0.15 0.01 70);
+  --muted: oklch(0.94 0.005 70);
+  --muted-foreground: oklch(0.5 0.01 70);
+  --accent: oklch(0.9 0.005 70);
+  --accent-foreground: oklch(0.15 0.01 70);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.55 0.15 150);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.65 0.15 75);
+  --warning-foreground: oklch(0.15 0.01 70);
+  --info: oklch(0.5 0.12 240);
+  --info-foreground: oklch(0.98 0 0);
+  --neutral: oklch(0.55 0.01 70);
+  --neutral-foreground: oklch(0.15 0.01 70);
+  --border: oklch(0.85 0.01 70);
+  --input: oklch(0.82 0.01 70);
+  --ring: oklch(0.55 0.15 75);
+  --chart-1: oklch(0.55 0.15 75);
+  --chart-2: oklch(0.55 0.12 150);
+  --chart-3: oklch(0.45 0.1 240);
+  --chart-4: oklch(0.65 0.1 140);
+  --chart-5: oklch(0.55 0.05 200);
+  --sidebar: oklch(0.95 0.005 70);
+  --sidebar-foreground: oklch(0.15 0.01 70);
+  --sidebar-primary: oklch(0.55 0.15 75);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.9 0.005 70);
+  --sidebar-accent-foreground: oklch(0.15 0.01 70);
+  --sidebar-border: oklch(0.85 0.01 70);
+  --sidebar-ring: oklch(0.55 0.15 75);
+  --skeleton-base: oklch(0.92 0.005 70);
+  --skeleton-highlight: oklch(0.96 0.005 70);
+}
